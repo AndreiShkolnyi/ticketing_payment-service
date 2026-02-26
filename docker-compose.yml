@@ -1,0 +1,20 @@
+services:
+  payment-service:
+    container_name: payment-service
+    image: ticketing/payment-service:dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    env_file:
+      - .env.production.local
+    expose:
+      - '9101'
+    volumes:
+      - ../logs/payment:/var/log/services/payment
+    networks:
+      - choncinema
+
+networks:
+  choncinema:
+      external: true
